@@ -1,0 +1,150 @@
+#!/usr/bin/env node
+// Generates the README's live sections from the server: https://justclaw.it.com/facts.json
+// (every registered tool with its access and credit cost, the plans and prices, the categories,
+// the component count). Nothing in those sections is typed by hand.
+//
+//   node scripts/sync-readme.mjs           report what would change
+//   node scripts/sync-readme.mjs --write   rewrite the sections in README.md
+//   node scripts/sync-readme.mjs --check   exit 1 when the README's tools, plans or categories differ
+//                                          from the server, or its count is above the live one.
+//                                          A network failure is reported and skipped (not a mismatch).
+// Sections sit between <!-- facts:NAME --> and <!-- /facts:NAME --> markers.
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+export const FACTS_URL = process.env.JUSTCLAW_FACTS_URL || "https://justclaw.it.com/facts.json";
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const readmePath = join(root, "README.md");
+const SECTIONS = ["count", "tools", "categories", "plans"];
+
+export function floorLabel(count) {
+  const tenths = Math.floor(count / 100_000);
+  const whole = Math.floor(tenths / 10);
+  const fraction = tenths % 10;
+  return fraction === 0 ? String(whole) : `${whole}.${fraction}`;
+}
+
+const ACCESS = {
+  free: (t) => (t.key === "optional" ? "Free, no key needed" : "Free key"),
+  pro: () => "Pro and Team",
+  invite: () => "Preview, invited accounts only",
+  off: () => "Switched off",
+};
+
+function cell(text) {
+  return String(text ?? "").replaceAll("|", "\\|").replaceAll("\n", " ").trim();
+}
+
+function credits(t) {
+  if (t.name === "licence_report") return cell(t.note);
+  if (t.name === "get_build") return "0";
+  return t.credits === 0 ? "0" : `${t.credits}${t.name === "get_component" ? " per pull" : ""}`;
+}
+
+export function render(facts) {
+  const out = {};
+  out.count = facts.public_components
+    ? `**over ${floorLabel(facts.public_components)} million**`
+    : null; // cold cache on the server: keep what the README has
+  const rows = facts.tools.map(
+    (t) => `| \`${t.name}\` | ${cell(t.summary)} | ${(ACCESS[t.access] || (() => cell(t.access)))(t)} | ${credits(t)} |`,
+  );
+  out.tools = [
+    `${facts.tool_count} tools. Read live from the server's registered tools.`,
+    "",
+    "| Tool | What it does | Who can call it | Credits |",
+    "| --- | --- | --- | --- |",
+    ...rows,
+    "",
+    `\`search_components\` hides results whose 0-10 quality score is below ${facts.search_default_quality_floor} by default (unscored results are kept). Pass a lower \`quality_floor\` (2, or 0 for everything) when a niche query needs more results.`,
+  ].join("\n");
+  out.categories = `Categories (the values \`category\` accepts): ${facts.categories.map((c) => `\`${c}\``).join(", ")}.`;
+  const plan = (p) =>
+    p.id === "free"
+      ? `| ${p.name} | $0 | ${p.credits} pulls a week${p.signup_bonus ? `, plus ${p.signup_bonus} bonus pulls in your first month` : ""}. No card. |`
+      : `| ${p.name} | $${p.price_usd_month}/month | ${p.credits.toLocaleString("en-US")} pulls a month |`;
+  out.plans = ["| Plan | Price | Credits |", "| --- | --- | --- |", ...facts.plans.map(plan)].join("\n");
+  return out;
+}
+
+const marker = (name) => new RegExp(`(<!-- facts:${name} -->)([\\s\\S]*?)(<!-- /facts:${name} -->)`);
+
+export function section(readme, name) {
+  const m = String(readme).match(marker(name));
+  return m ? m[2] : null;
+}
+
+export function apply(readme, rendered) {
+  let text = readme;
+  for (const name of SECTIONS) {
+    if (rendered[name] == null) continue;
+    if (!marker(name).test(text)) throw new Error(`README has no facts:${name} section`);
+    const inline = name === "count";
+    text = text.replace(marker(name), (_m, a, _b, c) => (inline ? `${a}${rendered[name]}${c}` : `${a}\n${rendered[name]}\n${c}`));
+  }
+  return text;
+}
+
+export function toolNames(readme) {
+  const body = section(readme, "tools") || "";
+  return [...body.matchAll(/^\| `([a-z0-9_]+)` \|/gm)].map((m) => m[1]);
+}
+
+// Differences that fail --check. The count may lag (it only grows), so only "README above live" fails.
+export function problems(readme, facts) {
+  const out = [];
+  const have = toolNames(readme);
+  const want = facts.tools.map((t) => t.name);
+  const missing = want.filter((n) => !have.includes(n));
+  const extra = have.filter((n) => !want.includes(n));
+  if (missing.length) out.push(`README tool list is missing: ${missing.join(", ")}`);
+  if (extra.length) out.push(`README lists tools the server does not have: ${extra.join(", ")}`);
+  const r = render(facts);
+  for (const name of ["tools", "categories", "plans"]) {
+    if ((section(readme, name) || "").trim() !== r[name].trim() && !(name === "tools" && (missing.length || extra.length)))
+      out.push(`README facts:${name} section differs from ${FACTS_URL} (run: node scripts/sync-readme.mjs --write)`);
+  }
+  const m = (section(readme, "count") || "").match(/over (\d+(?:\.\d+)?) million/);
+  if (!m) out.push("README facts:count section has no 'over N million'");
+  else if (facts.public_components && Number(m[1]) > Number(floorLabel(facts.public_components)))
+    out.push(`README says over ${m[1]} million, the live count floors to ${floorLabel(facts.public_components)}`);
+  return out;
+}
+
+async function fetchFacts() {
+  const response = await fetch(FACTS_URL, { signal: AbortSignal.timeout(20_000), headers: { accept: "application/json" } });
+  if (!response.ok) throw new Error(`${FACTS_URL} returned ${response.status}`);
+  const facts = await response.json();
+  if (!Array.isArray(facts.tools) || !facts.tools.length || !Array.isArray(facts.plans)) throw new Error("facts.json has no tools/plans");
+  return facts;
+}
+
+async function main() {
+  const write = process.argv.includes("--write");
+  const check = process.argv.includes("--check");
+  const readme = readFileSync(readmePath, "utf8");
+  let facts;
+  try {
+    facts = await fetchFacts();
+  } catch (error) {
+    console.error(`sync-readme: ${error.message}`);
+    if (write) process.exit(1);
+    console.log("sync-readme: skipped (server not reachable; this is not a mismatch)");
+    return;
+  }
+  if (write) {
+    const next = apply(readme, render(facts));
+    if (next === readme) return console.log("sync-readme: README already matches the server");
+    writeFileSync(readmePath, next);
+    return console.log("sync-readme: README updated from the server");
+  }
+  const found = problems(readme, facts);
+  if (!found.length) return console.log(`sync-readme: ok (${facts.tool_count} tools, ${facts.plans.length} plans)`);
+  for (const p of found) console.error(`sync-readme: ${p}`);
+  if (check) process.exit(1);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main();
+}
