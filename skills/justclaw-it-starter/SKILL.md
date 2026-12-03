@@ -8,7 +8,7 @@ homepage: https://justclaw.it.com
 
 ## Requires
 
-The `compose_starter` tool on the `justclaw-it` MCP server. It is only available on a Pro key and costs 10 credits per call. If the tool is missing from your tool list, or the call is refused because the key isn't Pro:
+The `compose_starter` tool on the `justclaw-it` MCP server. It is only available on a Pro or Team key and costs 10 credits per call. If the tool is missing from your tool list, or the call is refused because the key isn't Pro:
 - tell the user it needs JustClaw-It Pro (https://justclaw.it.com/pricing);
 - offer the free path instead: `justclaw-it-search` for each piece, then `justclaw-it-pull`.
 
