@@ -4,9 +4,10 @@
 // the library size). Nothing in those sections is typed by hand.
 //
 // Library size, two wordings (2026-12-06): the general size is the INDEXED total rounded down to whole millions
-// ("10 million+ components indexed", facts.indexed_components); where pulling or licences are described, the
-// pullable count ("over 8.5 million", facts.public_components, floored to a tenth). Never "10 million" for
-// the pullable set. When the server has no number (cold cache, or a server that predates indexed_components)
+// ("10 million+ components indexed", facts.indexed_components), only ever as what is INDEXED; where the README
+// says what an agent searches or pulls, the public count ("over 8.5 million", facts.public_components, floored to
+// a tenth): production search covers only the permissive and weak-copyleft set. Never "10 million" for that set,
+// and never "can be pulled" for it (some of those components have no source stored). When the server has no number (cold cache, or a server that predates indexed_components)
 // the README keeps what it has.
 //
 //   node scripts/sync-readme.mjs           report what would change
@@ -22,6 +23,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const FACTS_URL = process.env.JUSTCLAW_FACTS_URL || "https://justclaw.it.com/facts.json";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const readmePath = join(root, "README.md");
+// "search 10 million+ components", "reuse code from 10 million+": search/pull/find/reuse wording followed (within a few
+// words, no other number or "index" in between) by an "N million+" figure, which is only ever the indexed size.
+export const SEARCH_INDEXED = /\b(?:search(?:es|ing)?|pull(?:s|ing)?|find(?:s|ing)?|reuse)\b(?:\s+(?![^\s]*\d)(?!index)[^\s.;:!?()<>]+){0,5}?\s+\*{0,2}\d+(?:\.\d+)?\s*million\+/i;
 const SECTIONS = ["count", "pullable", "tools", "categories", "plans"];
 
 export function floorLabel(count) {
@@ -61,7 +65,7 @@ export function render(facts) {
   // General size: the indexed total, rounded down so the "+" stays true. Null (keep the README's) while the
   // server has no number.
   out.count = facts.indexed_components >= 1_000_000 ? `**${millionsFloor(facts.indexed_components)} million+ components indexed**` : null;
-  // What can be pulled: the permissive/weak-copyleft count, never the indexed total.
+  // What search covers: the permissive/weak-copyleft count, never the indexed total.
   out.pullable = facts.public_components ? `**over ${floorLabel(facts.public_components)} million**` : null;
   const shown = visibleTools(facts);
   const rows = shown.map(
@@ -133,7 +137,14 @@ export function problems(readme, facts) {
   const m = (section(readme, "pullable") || "").match(/over (\d+(?:\.\d+)?) million/);
   if (!m) out.push("README facts:pullable section has no 'over N million'");
   else if (facts.public_components && Number(m[1]) > Number(floorLabel(facts.public_components)))
-    out.push(`README says over ${m[1]} million can be pulled, the live pullable count floors to ${floorLabel(facts.public_components)}`);
+    out.push(`README says search covers over ${m[1]} million, the live public count floors to ${floorLabel(facts.public_components)}`);
+  // Wording, outside and inside the markers: the indexed size ("N million+") is never what an agent searches or pulls,
+  // and the public count is never "can be pulled".
+  const flat = readme.replace(/<!--.*?-->/g, " ");
+  const bad = flat.match(SEARCH_INDEXED);
+  if (bad) out.push(`README attaches the indexed size to search/pull wording: "${bad[0].replace(/\s+/g, " ")}" (search covers the public count only)`);
+  const pulled = flat.match(/\bmillion\b[^.\n]{0,60}\bcan be pulled\b/i);
+  if (pulled) out.push(`README says a million-sized set "can be pulled": ${pulled[0]} (say they are under permissive or weak-copyleft licences)`);
   return out;
 }
 

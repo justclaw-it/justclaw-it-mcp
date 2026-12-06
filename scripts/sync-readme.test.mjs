@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { apply, floorLabel, millionsFloor, problems, render, section, toolNames, visibleTools } from "./sync-readme.mjs";
+import { SEARCH_INDEXED, apply, floorLabel, millionsFloor, problems, render, section, toolNames, visibleTools } from "./sync-readme.mjs";
 
 const facts = {
   tool_count: 3,
@@ -20,7 +20,7 @@ const facts = {
   search_default_quality_floor: 6,
 };
 const skeleton = [
-  "search <!-- facts:count -->**9 million+ components indexed**<!-- /facts:count --> real, <!-- facts:pullable -->**over 6.1 million**<!-- /facts:pullable --> pullable",
+  "an index of <!-- facts:count -->**9 million+ components indexed**<!-- /facts:count -->; search the <!-- facts:pullable -->**over 6.1 million**<!-- /facts:pullable --> under permissive or weak-copyleft licences",
   "<!-- facts:tools -->\n<!-- /facts:tools -->",
   "<!-- facts:categories -->\n<!-- /facts:categories -->",
   "<!-- facts:plans -->\n<!-- /facts:plans -->",
@@ -71,7 +71,7 @@ test("check fails on a stale price or a count above the live one", () => {
   const pricier = { ...facts, plans: [facts.plans[0], { ...facts.plans[1], price_usd_month: 10 }] };
   assert.ok(problems(readme, pricier).some((p) => p.includes("facts:plans")));
   const smaller = { ...facts, public_components: 5_000_000 };
-  assert.ok(problems(readme, smaller).some((p) => p.includes("can be pulled") && p.includes("floors to 5")));
+  assert.ok(problems(readme, smaller).some((p) => p.includes("search covers over") && p.includes("floors to 5")));
   const smallerIndex = { ...facts, indexed_components: 9_400_000 };
   assert.ok(problems(readme, smallerIndex).some((p) => p.includes("10 million+ indexed") && p.includes("floors to 9")));
 });
@@ -105,4 +105,42 @@ test("the committed README states the general size as 10 million+ and names no i
   assert.match(section(readme, "count"), /\*\*10 million\+ components indexed\*\*/);
   assert.match(section(readme, "pullable"), /over \d+(\.\d+)? million/);
   assert.doesNotMatch(readme, /\b(build_app|get_build|adapt_component)\b/);
+});
+
+test("the README never attaches the indexed size to search or pull wording (review 2026-12-06)", () => {
+  const readme = apply(skeleton, render(facts));
+  for (const bad of [
+    "It lets agents search **10 million+ components indexed** from public repositories.",
+    "your agent searches 10 million+ components indexed",
+    "reuse source-backed code from 10 million+ components",
+    "pull from over 12 million+ components",
+  ]) {
+    assert.match(bad, SEARCH_INDEXED, bad);
+    assert.ok(problems(`${readme}\n${bad}`, facts).some((p) => p.includes("indexed size to search/pull wording")), bad);
+  }
+  for (const good of [
+    "a remote MCP server over **10 million+ components indexed**. It lets agents search the permissive part of that index, **over 8.5 million** components.",
+    "search the over 8.5 million under permissive or weak-copyleft licences (an index of 10 million+ components)",
+    "Search is free; 10 million+ components indexed.",
+  ]) {
+    assert.doesNotMatch(good, SEARCH_INDEXED, good);
+    assert.deepEqual(problems(`${readme}\n${good}`, facts), [], good);
+  }
+});
+
+test("the README never says a million-sized set can be pulled", () => {
+  const readme = apply(skeleton, render(facts));
+  const bad = problems(`${readme}\n**over 8.5 million** components under those licences can be pulled.`, facts);
+  assert.ok(bad.some((p) => p.includes("can be pulled")));
+});
+
+test("the committed README intro keeps the headline and puts search on the public set", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const intro = readme.split("\n").find((l) => l.startsWith("JustClaw-It MCP is a remote MCP server"));
+  assert.match(intro, /over <!-- facts:count -->\*\*10 million\+ components indexed\*\*/);
+  assert.match(intro, /search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->\*\*over 8\.5 million\*\*/);
+  assert.doesNotMatch(intro, SEARCH_INDEXED);
+  assert.doesNotMatch(readme, /can be pulled/);
+  // the fixture facts are not the live tools/plans: only the size and wording checks matter here
+  assert.deepEqual(problems(readme, facts).filter((p) => /million|search\/pull|can be pulled/.test(p)), []);
 });
