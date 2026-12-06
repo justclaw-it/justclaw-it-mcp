@@ -1,6 +1,6 @@
 # JustClaw-It MCP: real components for your coding agent
 
-JustClaw-It MCP is a remote MCP server. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search <!-- facts:count -->**over 8.5 million**<!-- /facts:count --> real, quality-scored code components from public open-source repositories (permissive and weak-copyleft licences only), instead of hallucinating them. Every result comes with a GitHub permalink and its licence. The count above is the public, licence-cleared library, read live from the server; the full index behind it holds over 10 million components.
+JustClaw-It MCP is a remote MCP server. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored, instead of hallucinating code. Every result comes with a GitHub permalink and its licence. Only permissive and weak-copyleft code is served: <!-- facts:pullable -->**over 8.5 million**<!-- /facts:pullable --> components under those licences can be pulled (read live from the server).
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
 
@@ -73,7 +73,7 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 ## What the tools do
 
 <!-- facts:tools -->
-13 tools. Read live from the server's registered tools.
+10 tools. Read live from the server.
 
 | Tool | What it does | Who can call it | Credits |
 | --- | --- | --- | --- |
@@ -87,9 +87,6 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 | `get_component_bundle` | Pull a component together with the files it imports from its own repository: each file with source and licence/attribution header, plus a manifest of files, npm/pip packages, install commands and the imports that could not be resolved. | Pro and Team | 3 |
 | `compose_starter` | Generate a small runnable starter project for a prompt, with templates and static checks (no AI model). | Pro and Team | 10 |
 | `licence_report` | Licence report for a project's dependencies from its lockfiles: the licence each public package declares (deps.dev registry metadata; PyPI's own metadata where deps.dev says "non-standard"), its class (permissive, weak-copyleft, copyleft ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
-| `build_app` | Build a small web app from a description. | Preview, invited accounts only | 25 |
-| `get_build` | Status and result of a build_app build: stage while running; when done the file tree, file list, preview_url, download_url, runtime_check (errors/warnings from a headless browser with the network blocked) and attribution. | Preview, invited accounts only | 0 |
-| `adapt_component` | Rewrite one library component for your framework, language and code style, keeping its licence/attribution header on top. | Preview, invited accounts only | 3 |
 
 `search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
 <!-- /facts:tools -->
