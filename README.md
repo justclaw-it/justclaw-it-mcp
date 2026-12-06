@@ -1,6 +1,6 @@
 # JustClaw-It MCP: real components for your coding agent
 
-JustClaw-It MCP is a remote MCP server. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search **over 6.4 million real, quality-scored components, every one licence-cleared with attribution** mined from production repos, instead of hallucinating them. Every result comes with a GitHub permalink and its licence.
+JustClaw-It MCP is a remote MCP server. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search <!-- facts:count -->**over 8.5 million**<!-- /facts:count --> real, quality-scored code components from public open-source repositories (permissive and weak-copyleft licences only), instead of hallucinating them. Every result comes with a GitHub permalink and its licence. The count above is the public, licence-cleared library, read live from the server; the full index behind it holds over 10 million components.
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
 
@@ -72,21 +72,35 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 
 ## What the tools do
 
-| Tool | What it does | Tier |
-| --- | --- | --- |
-| `search_components` | Semantic search. Takes `query`, plus optional `limit`, `category`, `language`, `license` (`permissive`, `commercial-safe`, `open-source`, `any`), `min_composite` and `offset`. Returns ranked matches with repo, quality scores, similarity, licence and permalink. | all |
-| `find_similar` | Other licence-cleared implementations of the same job as a component `id`, to compare scores, licences and stacks. | all |
-| `list_categories` | The categories (function tags) with how many components each has: the values `category` accepts. | all |
-| `check_component_security` | Known security advisories for components or repositories (`component_ids` or `names`): severity, CVSS, summary and fixed versions. | all |
-| `get_component` | Full source plus metadata and attribution for one component `id`. | all |
-| `list_licenses` | Every source repo with its SPDX licence and copyright holder (a NOTICE file). | all |
-| `library_stats` | Library size and counts. | all |
-| `get_component_bundle` | Takes a `component_id`. Returns that component plus the components it imports from its own repo, each with an attribution header, and a manifest of files, npm/pip packages and install commands. 3 credits. | Pro |
-| `compose_starter` | Takes a `prompt` and an optional `stack` (e.g. `"nextjs"`). Returns a starter project built from 3–8 components: file tree, attributed files, README with every source and licence, NOTICE, and install commands. 10 credits. | Pro |
+<!-- facts:tools -->
+13 tools. Read live from the server's registered tools.
 
-Searching is free (0 credits): `search_components`, `find_similar`, `list_categories`, `library_stats` and `list_licenses`, with fair-use rate limits; `search_components` even works without a key. A pull (`get_component`) costs 1 credit; the Pro tools cost 3 and 10.
+| Tool | What it does | Who can call it | Credits |
+| --- | --- | --- | --- |
+| `search_components` | Search the JustClaw-It library of open-source code components (functions, classes, handlers, modules from public GitHub repositories) by describing the job in plain words, to find existing code for a task or compare implementations. | Free, no key needed | 0 |
+| `find_similar` | Find other components in the library that do the same job as a given component, to compare scores, licences and stacks. | Free key | 0 |
+| `list_categories` | List the function tags (categories) in the library with how many components each has; the values search_components accepts as `category`. | Free key | 0 |
+| `get_component` | Pull one component's full source code to reuse in the project, with its licence, copyright holder, GitHub permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
+| `check_component_security` | Look up known security advisories for library components, GitHub repositories or exact package versions: severity, CVSS, summary and the versions that fix each one. | Free key | 0 |
+| `library_stats` | Live size of the library: total components served, how many carry full source, source repositories, repositories by licence class, by SPDX licence (top 15) and by primary language (top 20), and the language values search_components accepts. | Free key | 0 |
+| `list_licenses` | List the source repositories in the library with their SPDX licence and copyright holder, i.e. the NOTICE data behind the attribution on each component. | Free key | 0 |
+| `get_component_bundle` | Pull a component together with the files it imports from its own repository: each file with source and licence/attribution header, plus a manifest of files, npm/pip packages, install commands and the imports that could not be resolved. | Pro and Team | 3 |
+| `compose_starter` | Generate a small runnable starter project for a prompt, with templates and static checks (no AI model). | Pro and Team | 10 |
+| `licence_report` | Licence report for a project's dependencies from its lockfiles: the licence each public package declares (deps.dev registry metadata; PyPI's own metadata where deps.dev says "non-standard"), its class (permissive, weak-copyleft, copyleft ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
+| `build_app` | Build a small web app from a description. | Preview, invited accounts only | 25 |
+| `get_build` | Status and result of a build_app build: stage while running; when done the file tree, file list, preview_url, download_url, runtime_check (errors/warnings from a headless browser with the network blocked) and attribution. | Preview, invited accounts only | 0 |
+| `adapt_component` | Rewrite one library component for your framework, language and code style, keeping its licence/attribution header on top. | Preview, invited accounts only | 3 |
 
-Each component carries 5 sub-scores (completeness, code quality, deployability, reusability, strategic value) and a `composite` 0–10. Filter with `min_composite`. Categories include `ai, ui, auth, database, payments, email, infra, integration, automation, analytics, files, realtime, scraping, dev-tools, testing, security, search, chat, cli`, and more.
+`search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
+<!-- /facts:tools -->
+
+Search and the other discovery tools cost 0 credits, with fair-use rate limits. A pull (`get_component`) costs 1 credit. Only `search_components` works without a key. The same list, with access and credit cost, is live at https://justclaw.it.com/facts.json.
+
+Each component carries 5 sub-scores (completeness, code quality, deployability, reusability, strategic value) and a `composite` 0–10. Filter with `min_composite`.
+
+<!-- facts:categories -->
+Categories (the values `category` accepts): `ai`, `ui`, `auth`, `database`, `payments`, `pos`, `crm`, `voice`, `email`, `infra`, `integration`, `automation`, `analytics`, `files`, `realtime`, `scraping`, `dev-tools`, `testing`, `security`, `search`, `chat`, `cli`.
+<!-- /facts:categories -->
 
 ## Skills
 
@@ -94,7 +108,7 @@ Each component carries 5 sub-scores (completeness, code quality, deployability, 
 
 - **justclaw-it-search**: search before writing common components; pick by fit, quality score and licence; always keep the attribution headers.
 - **justclaw-it-pull**: pull a component or bundle into the project with attribution, `THIRD_PARTY_LICENSES` and dependencies.
-- **justclaw-it-starter** (Pro): compose a new starter project.
+- **justclaw-it-starter** (Pro and Team): compose a new starter project.
 
 To install them manually, copy `skills/<name>/` into your agent's skills directory. On OpenClaw you can also run `openclaw skills install justclaw-it-search` (from ClawHub).
 
@@ -222,14 +236,16 @@ JUSTCLAW_IT_API_KEY=<YOUR_API_KEY>
 
 Usage runs on credits: search is free, one credit is one component pull. Every plan has a hard cap, so there's no surprise bill. Live prices: **https://justclaw.it.com/pricing**
 
+<!-- facts:plans -->
 | Plan | Price | Credits |
 | --- | --- | --- |
-| Free | $0 | 30 bonus credits on day one, then 10 per day (resets daily, doesn't carry over). No card. |
-| Solo | $10/mo | 300 per week; unused credits carry over |
-| Indie | $19/mo | 1,000 per week; unused credits carry over |
-| Pro | $49/mo | 5,000 per week, plus **component bundles** and **starter composition** |
+| Free | $0 | 15 pulls a week, plus 15 bonus pulls in your first month. No card. |
+| Solo | $9/month | 500 pulls a month |
+| Pro | $19/month | 2,000 pulls a month |
+| Team | $49/month | 6,000 pulls a month |
+<!-- /facts:plans -->
 
-Paid plans earn up to 1.5x credits the longer you stay, and have a yearly fair-use cap on unique components pulled.
+Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
 
 ## Security
 
