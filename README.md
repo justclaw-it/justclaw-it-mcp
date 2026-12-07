@@ -256,6 +256,7 @@ Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
 
 - **Official MCP Registry**: [`com.it.justclaw/justclaw-it`](https://registry.modelcontextprotocol.io/v0.1/servers/com.it.justclaw%2Fjustclaw-it/versions/latest)
 - **Glama**: [JustClaw-It connector page](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it)
+- **Stork**: [JustClaw-It on Stork](https://www.stork.ai/mcp/com-it-justclaw-justclaw-it) [![Stork check](https://mcp.stork.ai/badge/com-it-justclaw-justclaw-it.svg)](https://www.stork.ai/mcp/com-it-justclaw-justclaw-it)
 
 ## Registry entry
 
