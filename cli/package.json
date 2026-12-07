@@ -1,6 +1,6 @@
 {
   "name": "@justclaw-it/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connect Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes to the JustClaw-It MCP component registry in one command.",
   "type": "module",
   "bin": {

@@ -1,6 +1,6 @@
 ---
 name: justclaw-it-pull
-description: Pull a JustClaw-It component (or a Pro multi-file bundle) into the current project. Writes the files with attribution headers, records the licence in THIRD_PARTY_LICENSES, and wires the dependencies in.
+description: Pull a JustClaw-It component (or a Pro or Team multi-file bundle) into the current project. Writes the files with attribution headers, records the licence in THIRD_PARTY_LICENSES, and wires the dependencies in.
 homepage: https://justclaw.it.com
 ---
 
@@ -12,7 +12,7 @@ Use this when you have a component id (from `justclaw-it-search` or the user) an
 
 1. **Fetch.**
    - Single component: `get_component` with `{ "id": "<id>" }`.
-   - Several related files (Pro, 3 credits): call `get_component_bundle` with `{ "component_id": "<id>" }`. It returns the component plus the components it imports from its own repo, each with source and an attribution header, and a manifest listing files, npm/pip packages and install commands. If the tool is missing from your tool list or the call is refused (key isn't Pro), fetch the pieces one by one with `get_component` and tell the user that bundles come with Pro (https://justclaw.it.com/pricing).
+   - Several related files (Pro or Team, 3 credits): call `get_component_bundle` with `{ "component_id": "<id>" }`. It returns the component plus the components it imports from its own repo, each with source and an attribution header, and a manifest listing files, npm/pip packages and install commands. If the tool is missing from your tool list or the call is refused (key isn't Pro or Team), fetch the pieces one by one with `get_component` and tell the user that bundles come with Pro and Team (https://justclaw.it.com/pricing).
 2. **Check the licence before writing anything.** Read `attribution.license_spdx`, `resell_class` and `copyleft_flag`.
    - Permissive: go ahead.
    - Copyleft: stop and ask the user, unless the project's own licence is compatible.

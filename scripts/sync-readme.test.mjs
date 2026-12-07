@@ -138,7 +138,7 @@ test("the committed README intro keeps the headline and puts search on the publi
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
   const intro = readme.split("\n").find((l) => l.startsWith("JustClaw-It MCP is a remote MCP server"));
   assert.match(intro, /over <!-- facts:count -->\*\*10 million\+ components indexed\*\*/);
-  assert.match(intro, /search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->\*\*over 8\.5 million\*\*/);
+  assert.match(intro, /search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->\*\*over \d+(?:\.\d)? million\*\*/);
   assert.doesNotMatch(intro, SEARCH_INDEXED);
   assert.doesNotMatch(readme, /can be pulled/);
   // the fixture facts are not the live tools/plans: only the size and wording checks matter here

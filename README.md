@@ -1,6 +1,6 @@
 # JustClaw-It MCP: real components for your coding agent
 
-JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.5 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server).
+JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.4 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server).
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
 
@@ -252,15 +252,21 @@ Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
 - **Licences are respected.** Every component carries its upstream SPDX licence and copyright, and the skills tell agents to keep attribution headers and to avoid copyleft or unlicensed code unless your project allows it.
 - Lost or leaked key? Regenerate it at https://justclaw.it.com/account.
 
+## Listed on
+
+- **Official MCP Registry**: [`com.it.justclaw/justclaw-it`](https://registry.modelcontextprotocol.io/v0.1/servers/com.it.justclaw%2Fjustclaw-it/versions/latest)
+- **Glama**: [JustClaw-It connector page](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it)
+
 ## Registry entry
 
-[`server.json`](server.json) is this server's entry for the [official MCP Registry](https://registry.modelcontextprotocol.io) (remote Streamable HTTP server, optional bearer header).
+[`server.json`](server.json) is this server's entry for the [official MCP Registry](https://registry.modelcontextprotocol.io) (remote Streamable HTTP server, optional bearer header). Its `version` is the version the live server reports in its MCP `initialize` reply (`serverInfo.version`); CI checks that daily and fails when they differ, since a registry version is immutable and each update needs a new one.
 
 ## Development
 
 ```sh
 cd cli && npm test        # config-writer tests in a throwaway $HOME
 node scripts/check-examples.mjs   # examples/ and server.json stay valid and in sync
+node scripts/check-server-version.mjs   # server.json version equals the live serverInfo.version
 node bin/justclaw-it.js doctor
 ```
 

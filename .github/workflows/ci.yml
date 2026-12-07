@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # daily, so a live release that moves past server.json shows up as a red run
+    - cron: "47 12 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -44,3 +48,16 @@ jobs:
       - run: node --test scripts/sync-readme.test.mjs
       - name: README tools, plans, categories and count match the live server (/facts.json)
         run: node scripts/sync-readme.mjs --check
+      - run: node --test scripts/check-server-version.test.mjs
+
+  server-version:
+    # server.json must carry the version the live server reports (serverInfo.version), so the Official MCP
+    # Registry entry cannot silently fall behind. GitHub-hosted runner only.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: server.json version equals the live serverInfo.version
+        run: node scripts/check-server-version.mjs
