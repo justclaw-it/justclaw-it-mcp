@@ -1,15 +1,15 @@
 ---
 name: justclaw-it-starter
-description: (JustClaw-It Pro) Compose a new starter project from real, licence-cleared components, e.g. "Next.js SaaS with auth, Stripe billing and email" or "FastAPI service with JWT and Postgres". Use it when the user asks to scaffold or bootstrap a new app.
+description: (JustClaw-It Pro and Team) Compose a new starter project from real, licence-cleared components, e.g. "Next.js SaaS with auth, Stripe billing and email" or "FastAPI service with JWT and Postgres". Use it when the user asks to scaffold or bootstrap a new app.
 homepage: https://justclaw.it.com
 ---
 
-# JustClaw-It starter (Pro)
+# JustClaw-It starter (Pro and Team)
 
 ## Requires
 
-The `compose_starter` tool on the `justclaw-it` MCP server. It is only available on a Pro or Team key and costs 10 credits per call. If the tool is missing from your tool list, or the call is refused because the key isn't Pro:
-- tell the user it needs JustClaw-It Pro (https://justclaw.it.com/pricing);
+The `compose_starter` tool on the `justclaw-it` MCP server. It is only available on a Pro or Team key and costs 10 credits per call. If the tool is missing from your tool list, or the call is refused because the key isn't Pro or Team:
+- tell the user it needs a JustClaw-It Pro or Team plan (https://justclaw.it.com/pricing);
 - offer the free path instead: `justclaw-it-search` for each piece, then `justclaw-it-pull`.
 
 ## Steps
