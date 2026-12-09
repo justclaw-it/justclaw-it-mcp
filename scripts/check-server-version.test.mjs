@@ -22,6 +22,16 @@ test("compare passes on equal versions and names both on a mismatch", () => {
   assert.match(compare("1.13.0", "1.30.0"), /1\.13\.0.*1\.30\.0/);
 });
 
+test("compare allows a registry revision: same major.minor, higher patch", () => {
+  assert.equal(compare("1.30.1", "1.30.0"), null);
+  assert.equal(compare("1.30.7", "1.30.0"), null);
+  assert.match(compare("1.30.0", "1.30.1"), /1\.30\.0.*1\.30\.1/);   // behind the live one
+  assert.match(compare("1.30.1", "1.31.0"), /1\.30\.1.*1\.31\.0/);   // the SDK moved on: republish
+  assert.match(compare("1.31.1", "1.30.0"), /1\.31\.1.*1\.30\.0/);
+  assert.match(compare("2.30.1", "1.30.0"), /2\.30\.1.*1\.30\.0/);
+  assert.match(compare("x.y.z", "1.30.0"), /x\.y\.z/);
+});
+
 test("liveVersion posts initialize and returns serverInfo.version", async () => {
   let seen;
   const srv = createServer((req, res) => {

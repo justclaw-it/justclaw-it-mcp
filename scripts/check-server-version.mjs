@@ -42,8 +42,15 @@ export async function liveVersion(url = MCP_URL) {
   return parseServerVersion(await res.text());
 }
 
+// serverInfo.version is the python `mcp` SDK version the server pins, not a product release, so it cannot move for a
+// registry-only text change. A registry revision is therefore allowed: the same major.minor with a patch at or
+// above the live one (live 1.30.0, file 1.30.1). A newer SDK on the server (1.31.0) still turns this red.
+const parts = (v) => String(v).split(".").map((n) => Number.parseInt(n, 10));
 export function compare(fileVersion, live) {
-  return fileVersion === live ? null : `server.json version is ${fileVersion} but the live server reports ${live}. Update server.json, then republish to the Official MCP Registry (mcp-publisher publish).`;
+  const [fa, fb, fc] = parts(fileVersion);
+  const [la, lb, lc] = parts(live);
+  const ok = fileVersion === live || ([fa, fb, fc, la, lb, lc].every(Number.isInteger) && fa === la && fb === lb && fc > lc);
+  return ok ? null : `server.json version is ${fileVersion} but the live server reports ${live} (same major.minor with a higher patch is allowed). Update server.json, then republish to the Official MCP Registry (mcp-publisher publish).`;
 }
 
 async function main() {

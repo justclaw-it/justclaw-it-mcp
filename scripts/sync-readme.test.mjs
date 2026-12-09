@@ -100,9 +100,9 @@ test("the committed README has every section", () => {
   assert.ok(toolNames(readme).length >= 10);
 });
 
-test("the committed README states the general size as 10 million+ and names no invite-only tool", () => {
+test("the committed README states the general size as N million+ (the indexed total) and names no invite-only tool", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  assert.match(section(readme, "count"), /\*\*10 million\+ components indexed\*\*/);
+  assert.match(section(readme, "count"), /\*\*\d+ million\+ components indexed\*\*/);
   assert.match(section(readme, "pullable"), /over \d+(\.\d+)? million/);
   assert.doesNotMatch(readme, /\b(build_app|get_build|adapt_component)\b/);
 });
@@ -137,10 +137,14 @@ test("the README never says a million-sized set can be pulled", () => {
 test("the committed README intro keeps the headline and puts search on the public set", () => {
   const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
   const intro = readme.split("\n").find((l) => l.startsWith("JustClaw-It MCP is a remote MCP server"));
-  assert.match(intro, /over <!-- facts:count -->\*\*10 million\+ components indexed\*\*/);
+  assert.match(intro, /over <!-- facts:count -->\*\*\d+ million\+ components indexed\*\*/);
   assert.match(intro, /search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->\*\*over \d+(?:\.\d)? million\*\*/);
   assert.doesNotMatch(intro, SEARCH_INDEXED);
   assert.doesNotMatch(readme, /can be pulled/);
-  // the fixture facts are not the live tools/plans: only the size and wording checks matter here
-  assert.deepEqual(problems(readme, facts).filter((p) => /million|search\/pull|can be pulled/.test(p)), []);
+  // the fixture facts are not the live tools/plans or the live size: only the wording checks matter here, so the
+  // size is taken from the README itself (it is regenerated from the live server and grows past any fixed number)
+  const indexed = Number(/\*\*(\d+) million\+ components indexed\*\*/.exec(intro)[1]) * 1_000_000;
+  const pullable = Number(/\*\*over (\d+(?:\.\d)?) million\*\*/.exec(intro)[1]) * 1_000_000;
+  const own = { ...facts, indexed_components: indexed, public_components: pullable };
+  assert.deepEqual(problems(readme, own).filter((p) => /million|search\/pull|can be pulled/.test(p)), []);
 });
