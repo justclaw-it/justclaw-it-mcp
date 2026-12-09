@@ -1,6 +1,6 @@
 # JustClaw-It MCP: real components for your coding agent
 
-JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.4 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server).
+JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**11 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 9.3 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Searching needs a free account (API key or OAuth sign-in).
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
 
@@ -77,13 +77,13 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 
 | Tool | What it does | Who can call it | Credits |
 | --- | --- | --- | --- |
-| `search_components` | Search the JustClaw-It library of open-source code components (functions, classes, handlers, modules from public GitHub repositories) by describing the job in plain words, to find existing code for a task or compare implementations. | Free, no key needed | 0 |
+| `search_components` | Search the JustClaw-It library of open-source code components (functions, classes, handlers, modules from public GitHub repositories) by describing the job in plain words, to find existing code for a task or compare implementations. | Free key | 0 |
 | `find_similar` | Find other components in the library that do the same job as a given component, to compare scores, licences and stacks. | Free key | 0 |
 | `list_categories` | List the function tags (categories) in the library with how many components each has; the values search_components accepts as `category`. | Free key | 0 |
 | `get_component` | Pull one component's full source code to reuse in the project, with its licence, copyright holder, GitHub permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
 | `check_component_security` | Look up known security advisories for library components, GitHub repositories or exact package versions: severity, CVSS, summary and the versions that fix each one. | Free key | 0 |
 | `library_stats` | Live size of the library: total components served, how many carry full source, source repositories, repositories by licence class, by SPDX licence (top 15) and by primary language (top 20), and the language values search_components accepts. | Free key | 0 |
-| `list_licenses` | List the source repositories in the library with their SPDX licence and copyright holder, i.e. the NOTICE data behind the attribution on each component. | Free key | 0 |
+| `list_licenses` | Look up the SPDX licence and copyright holder of a source repository in the library, i.e. the NOTICE data behind the attribution on its components. | Free key | 0 |
 | `get_component_bundle` | Pull a component together with the files it imports from its own repository: each file with source and licence/attribution header, plus a manifest of files, npm/pip packages, install commands and the imports that could not be resolved. | Pro and Team | 3 |
 | `compose_starter` | Generate a small runnable starter project for a prompt, with templates and static checks (no AI model). | Pro and Team | 10 |
 | `licence_report` | Licence report for a project's dependencies from its lockfiles: the licence each public package declares (deps.dev registry metadata; PyPI's own metadata where deps.dev says "non-standard"), its class (permissive, weak-copyleft, copyleft ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
@@ -91,7 +91,7 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 `search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
 <!-- /facts:tools -->
 
-Search and the other discovery tools cost 0 credits, with fair-use rate limits. A pull (`get_component`) costs 1 credit. Only `search_components` works without a key. The same list, with access and credit cost, is live at https://justclaw.it.com/facts.json.
+Search and the other discovery tools cost 0 credits, with fair-use rate limits. A pull (`get_component`) costs 1 credit. Every tool, `search_components` included, needs a free account: an API key, or an OAuth sign-in when you add `https://justclaw.it.com/mcp` as a connector in Claude.ai or ChatGPT. Free accounts get 50 searches a day, and a call with no key is refused. The same list, with access and credit cost, is live at https://justclaw.it.com/facts.json.
 
 Each component carries 5 sub-scores (completeness, code quality, deployability, reusability, strategic value) and a `composite` 0–10. Filter with `min_composite`.
 
