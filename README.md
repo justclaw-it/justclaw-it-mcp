@@ -1,6 +1,7 @@
 # JustClaw-It MCP: real components for your coding agent
 
 [![JustClaw-It MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it/badges/score.svg)](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it)
+[![Listed on clauderules.net](https://clauderules.net/api/badge/com-it-justclaw-justclaw-it)](https://clauderules.net/mcp/com-it-justclaw-justclaw-it)
 
 JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**11 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 9.3 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Searching needs a free account (API key or OAuth sign-in).
 
