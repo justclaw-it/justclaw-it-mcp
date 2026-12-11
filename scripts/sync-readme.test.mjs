@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { SEARCH_INDEXED, apply, floorLabel, millionsFloor, problems, render, section, toolNames, visibleTools } from "./sync-readme.mjs";
+import { LICENSE_REPORT_NAMES, SEARCH_INDEXED, apply, floorLabel, millionsFloor, problems, render, section, toolNames, visibleTools } from "./sync-readme.mjs";
 
 const facts = {
   tool_count: 3,
@@ -31,6 +31,37 @@ test("rounds down to a tenth of a million, and to a whole million for the indexe
   assert.equal(floorLabel(6000000), "6");
   assert.equal(millionsFloor(10427618), 10);
   assert.equal(millionsFloor(10999999), 10); // never rounds up: the "+" stays true
+});
+
+const REPORT_NOTE = "summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each";
+const withReport = (name) => ({
+  ...facts,
+  tools: [...facts.tools, { name, summary: "Licence report.", access: "free", key: "required", credits: 0, note: REPORT_NOTE }],
+});
+
+test("the licence report row shows the server's note, whichever name the server advertises", () => {
+  assert.deepEqual(LICENSE_REPORT_NAMES, ["get_license_report", "licence_report"]); // new name preferred, old name accepted
+  for (const name of LICENSE_REPORT_NAMES) {
+    const f = withReport(name);
+    const readme = apply(skeleton, render(f));
+    assert.ok(toolNames(readme).includes(name), name);
+    const row = readme.split("\n").find((l) => l.startsWith(`| \`${name}\` |`));
+    assert.ok(row, name);
+    assert.ok(row.endsWith(`| ${REPORT_NOTE} |`), row); // never "| 0 |"
+    assert.deepEqual(problems(readme, f), [], name);
+  }
+});
+
+test("both names give the same credits cell", () => {
+  const cellFor = (name) => render(withReport(name)).tools.split("\n").find((l) => l.includes(`\`${name}\``)).split(" | ").pop();
+  assert.equal(cellFor("get_license_report"), cellFor("licence_report"));
+});
+
+test("a README written for the old name fails the check against a server that advertises the new one, and vice versa", () => {
+  const oldReadme = apply(skeleton, render(withReport("licence_report")));
+  const newReadme = apply(skeleton, render(withReport("get_license_report")));
+  assert.ok(problems(oldReadme, withReport("get_license_report")).some((p) => p.includes("missing: get_license_report")));
+  assert.ok(problems(newReadme, withReport("licence_report")).some((p) => p.includes("missing: licence_report")));
 });
 
 test("a tool the server hides from callers is never listed", () => {

@@ -55,8 +55,12 @@ function cell(text) {
   return String(text ?? "").replaceAll("|", "\\|").replaceAll("\n", " ").trim();
 }
 
+// The licence report is advertised as get_license_report; the old name licence_report is still accepted (an
+// older server, or a client that has not re-listed tools). Either name costs the same: the row shows the server's note.
+export const LICENSE_REPORT_NAMES = ["get_license_report", "licence_report"];
+
 function credits(t) {
-  if (t.name === "licence_report") return cell(t.note);
+  if (LICENSE_REPORT_NAMES.includes(t.name)) return cell(t.note);
   return t.credits === 0 ? "0" : `${t.credits}${t.name === "get_component" ? " per pull" : ""}`;
 }
 
