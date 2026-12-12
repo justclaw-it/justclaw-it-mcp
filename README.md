@@ -87,8 +87,8 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 | `check_component_security` | Look up known security advisories for library components, GitHub repositories or exact package versions: severity, CVSS, summary and the versions that fix each one. | Free key | 0 |
 | `library_stats` | Live size and make-up of the library: components served and how many carry full source, source repositories, repositories by licence class, by SPDX licence (top 15) and by primary language (top 20), and the `language` values ... | Free key | 0 |
 | `list_licenses` | Look up the licence (SPDX id and licence class) and copyright holder of ONE source repository in the library: the NOTICE data behind the attribution on its components. | Free key | 0 |
-| `get_component_bundle` | Pro and Team. | Pro and Team | 3 |
-| `compose_starter` | Pro and Team, preview. | Pro and Team | 10 |
+| `get_component_bundle` | Pull one component together with the files it imports from its own repository: each file with source and a licence/attribution header, plus a manifest of files, npm/pip packages, install commands and the imports that could not be resolved. | Pro and Team | 3 |
+| `compose_starter` | Generate a small runnable starter project from a description of what you are building: an entry point (health check, example routes, and auth and rate limiting when asked), a README with run steps, a NOTICE with each source's licence and ... | Pro and Team | 10 |
 | `get_license_report` | Licence report for YOUR project's dependencies, read from the lockfiles you pass: each public package's declared licence (deps.dev; PyPI's own metadata where deps.dev says "non-standard"), its class (permissive, weak-copyleft, copyleft ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
 
 `search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
