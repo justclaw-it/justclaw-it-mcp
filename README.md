@@ -3,13 +3,13 @@
 [![JustClaw-It MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it/badges/score.svg)](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it)
 [![Listed on clauderules.net](https://clauderules.net/api/badge/com-it-justclaw-justclaw-it)](https://clauderules.net/mcp/com-it-justclaw-justclaw-it)
 
-JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**11 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 9.3 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Searching needs a free account (API key or OAuth sign-in).
+JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.2 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
 
 ## One-line install
 
-Get a free key at **https://justclaw.it.com/signup** (no card), then run the line for your client. Replace `<YOUR_API_KEY>` with your `cobalt_live_…` key.
+Search works with no key, so you can try it first. For pulls, get a free key at **https://justclaw.it.com/signup** (no card), then run the line for your client. Replace `<YOUR_API_KEY>` with your `cobalt_live_…` key.
 
 **Claude Code**
 
@@ -80,7 +80,7 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 
 | Tool | What it does | Who can call it | Credits |
 | --- | --- | --- | --- |
-| `search_components` | Search the JustClaw-It library of open-source code components (functions, classes, handlers, modules from public GitHub repositories) by describing a job in plain words. | Free key | 0 |
+| `search_components` | Search the JustClaw-It library of open-source code components (functions, classes, handlers, modules from public GitHub repositories) by describing a job in plain words. | Free, no key needed | 0 |
 | `find_similar` | Find other library components that do the same job as one component you already have an id for, to compare scores, licences and stacks. | Free key | 0 |
 | `list_categories` | List the function tags (categories) in the library, most-used first, with how many components each has. | Free key | 0 |
 | `get_component` | Pull one component's full source code to reuse, with its licence, copyright holder, GitHub permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
@@ -94,7 +94,7 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 `search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
 <!-- /facts:tools -->
 
-Search and the other discovery tools cost 0 credits, with fair-use rate limits. A pull (`get_component`) costs 1 credit. Every tool, `search_components` included, needs a free account: an API key, or an OAuth sign-in when you add `https://justclaw.it.com/mcp` as a connector in Claude.ai or ChatGPT. Free accounts get 50 searches a day, and a call with no key is refused. The same list, with access and credit cost, is live at https://justclaw.it.com/facts.json.
+Search and the other discovery tools cost 0 credits, with fair-use rate limits. A pull (`get_component`) costs 1 credit. `search_components` works with no key (small daily limit per network) and returns metadata and links, not code. Every other tool needs a free account: an API key, or an OAuth sign-in when you add `https://justclaw.it.com/mcp` as a connector in Claude.ai or ChatGPT. Free account, no card: 50 searches a day and 15 full-code pulls a week. The same list, with access and credit cost, is live at https://justclaw.it.com/facts.json.
 
 Each component carries 5 sub-scores (completeness, code quality, deployability, reusability, strategic value) and a `composite` 0–10. Filter with `min_composite`.
 

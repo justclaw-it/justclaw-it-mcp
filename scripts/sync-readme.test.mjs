@@ -175,7 +175,7 @@ test("the committed README intro keeps the headline and puts search on the publi
   // the fixture facts are not the live tools/plans or the live size: only the wording checks matter here, so the
   // size is taken from the README itself (it is regenerated from the live server and grows past any fixed number)
   const indexed = Number(/\*\*(\d+) million\+ components indexed\*\*/.exec(intro)[1]) * 1_000_000;
-  const pullable = Number(/\*\*over (\d+(?:\.\d)?) million\*\*/.exec(intro)[1]) * 1_000_000;
+  const pullable = Math.round(Number(/\*\*over (\d+(?:\.\d)?) million\*\*/.exec(intro)[1]) * 1_000_000); // Math.round: 8.2 * 1e6 is 8199999.999999999
   const own = { ...facts, indexed_components: indexed, public_components: pullable };
   assert.deepEqual(problems(readme, own).filter((p) => /million|search\/pull|can be pulled/.test(p)), []);
 });

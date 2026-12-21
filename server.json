@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.it.justclaw/justclaw-it",
   "title": "JustClaw-It",
-  "description": "Open-source code for coding agents: 9.3M+ components with licence and attribution. Free account.",
+  "description": "Open-source code for coding agents: 8M+ components, licence and attribution. Search needs no key.",
   "repository": {
     "url": "https://github.com/justclaw-it/justclaw-it-mcp",
     "source": "github"
   },
-  "version": "1.30.1",
+  "version": "1.30.2",
   "websiteUrl": "https://justclaw.it.com",
   "icons": [
     {
@@ -39,8 +39,8 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer <your JustClaw-It API key>. Every tool call, search included, needs a free account: get a key at https://justclaw.it.com/signup",
-          "isRequired": true,
+          "description": "Bearer <your JustClaw-It API key>. Optional for search_components (small daily limit per network). Every other tool needs a free account: get a key at https://justclaw.it.com/signup",
+          "isRequired": false,
           "isSecret": true
         }
       ]
