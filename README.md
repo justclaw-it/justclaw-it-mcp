@@ -40,6 +40,8 @@ export JUSTCLAW_IT_API_KEY=<YOUR_API_KEY>
 codex mcp add justclaw-it --url https://justclaw.it.com/mcp --bearer-token-env-var JUSTCLAW_IT_API_KEY
 ```
 
+**Claude.ai and ChatGPT** (no key): add `https://justclaw.it.com/mcp/signin` as a custom connector and sign in with your JustClaw-It account. Use that address, not `https://justclaw.it.com/mcp`: only `/mcp/signin` asks you to sign in, so a connector added at `/mcp` gets keyless search only. The `/mcp` address is for clients that send an API key header (the commands above).
+
 Then restart the client and ask it: *"search JustClaw-It for a stripe webhook handler"*. Windsurf, Claude Desktop, OpenClaw, Hermes and any other MCP client: see [Manual setup](#manual-setup); every config is also in [`examples/`](examples/).
 
 ## Installer CLI
