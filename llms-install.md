@@ -2,9 +2,9 @@
 
 JustClaw-It MCP is a hosted, remote MCP server (streamable HTTP) at `https://justclaw.it.com/mcp`. Nothing to build or run locally: you only add a server entry to Cline's MCP settings.
 
-## 1. Get a free API key
+## 1. Get a free API key (optional for search)
 
-Every tool, `search_components` included, needs a free account. Get a key at https://justclaw.it.com/signup (no card). Keys look like `cobalt_live_...`. Without a key the server still lists its tools, but every call is refused.
+Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week. Pulling code and the other tools need a key: get one at https://justclaw.it.com/signup (no card). Keys look like `cobalt_live_...`.
 
 ## 2. Add the server to Cline
 
@@ -33,7 +33,7 @@ With a key, add `--header "Authorization: Bearer <YOUR_API_KEY>"`.
 }
 ```
 
-Keep the `headers` block: without a key every tool call is refused.
+Keep the `headers` block: without a key only `search_components` works (small daily limit per network, metadata and links only); every other tool is refused.
 
 Do not use `npx` or `@justclaw-it/cli` for this: the server is remote and needs no local process.
 
