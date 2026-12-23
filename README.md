@@ -78,20 +78,21 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 ## What the tools do
 
 <!-- facts:tools -->
-10 tools. Read live from the server.
+11 tools. Read live from the server.
 
 | Tool | What it does | Who can call it | Credits |
 | --- | --- | --- | --- |
-| `search_components` | Search the JustClaw-It library of open-source code components (functions, classes, handlers, modules from public GitHub repositories) by describing a job in plain words. | Free, no key needed | 0 |
-| `find_similar` | Find other library components that do the same job as one component you already have an id for, to compare scores, licences and stacks. | Free key | 0 |
-| `list_categories` | List the function tags (categories) in the library, most-used first, with how many components each has. | Free key | 0 |
-| `get_component` | Pull one component's full source code to reuse, with its licence, copyright holder, GitHub permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
-| `check_component_security` | Look up known security advisories for library components, GitHub repositories or exact package versions: severity, CVSS, summary and the versions that fix each one. | Free key | 0 |
-| `library_stats` | Live size and make-up of the library: components served and how many carry full source, source repositories, repositories by licence class, by SPDX licence (top 15) and by primary language (top 20), and the `language` values ... | Free key | 0 |
-| `list_licenses` | Look up the licence (SPDX id and licence class) and copyright holder of ONE source repository in the library: the NOTICE data behind the attribution on its components. | Free key | 0 |
-| `get_component_bundle` | Pull one component together with the files it imports from its own repository: each file with source and a licence/attribution header, plus a manifest of files, npm/pip packages, install commands and the imports that could not be resolved. | Pro and Team | 3 |
-| `compose_starter` | Generate a small runnable starter project from a description of what you are building: an entry point (health check, example routes, and auth and rate limiting when asked), a README with run steps, a NOTICE with each source's licence and ... | Pro and Team | 10 |
-| `get_license_report` | Licence report for YOUR project's dependencies, read from the lockfiles you pass: each public package's declared licence (deps.dev; PyPI's own metadata where deps.dev says "non-standard"), its class (permissive, weak-copyleft, copyleft ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
+| `search_components` | Search open-source code components (functions, classes, handlers from public GitHub repositories) by describing a job in plain words. | Free, no key needed | 0 |
+| `find_similar` | Find other library components that do the same job as one component id, to compare scores, licences and stacks. | Free key | 0 |
+| `list_categories` | List the library's categories (function tags), most-used first, with component counts: the values search_components accepts as `category`. | Free key | 0 |
+| `get_component` | Pull one component's full source code with its licence, copyright holder, permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
+| `check_component_security` | Look up known security advisories (severity, CVSS, fixed versions) for library components, GitHub repositories or exact package versions. | Free key | 0 |
+| `library_stats` | Live size and make-up of the library: components, source repositories, counts by licence class, SPDX licence and language, the `language` values search_components accepts, the server version and deprecated names. | Free key | 0 |
+| `list_licenses` | Look up the licence (SPDX id and class) and copyright holder of ONE library repository, given as its exact owner/name or GitHub URL, or count repositories by licence (summary=true). | Free key | 0 |
+| `get_component_bundle` | Pull one component together with the files it imports from its own repository, with licence headers, a manifest of packages and the imports that could not be resolved. | Pro and Team | 3 |
+| `compose_starter` | Generate a small runnable starter project with a NOTICE from a description. | Pro and Team | 10 |
+| `get_license_report` | Licence report for YOUR project's dependencies, read from the lockfiles you pass: each package's licence, its class and whether it can ship in closed-source software; also CycloneDX/SPDX SBOMs, a NOTICE, or a compliance bundle for library ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
+| `whoami` | Where your account stands: email, plan, credits left, searches left today, full-code pulls left this period, the free re-pull window and when the period resets. | Free key | 0 |
 
 `search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
 <!-- /facts:tools -->
