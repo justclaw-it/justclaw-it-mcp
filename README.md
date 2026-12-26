@@ -285,7 +285,7 @@ Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
 
 The builder in numbers (from the JustClaw-It.pro site, December 2026):
 
-| | |
+| Figure | What it is |
 | --- | --- |
 | **12 million+** | components graded in total. The live index counted at the top of this page is the part served today; the rest is kept in storage so the index stays lean |
 | **60,000+** | repositories ingested, picked from targeted lists across every major git host |
