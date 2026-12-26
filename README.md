@@ -279,7 +279,7 @@ Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
 
 ## The builder: JustClaw-It.pro
 
-<p align="center"><a href="https://justclaw-it.pro"><img src="assets/readme-builder-dark.png" alt="JustClaw-It.pro, the AI app builder. Live December 26, 2026. 60,000+ repositories ingested, 147 design systems, 16 AI model providers, 35 workspace features, 6 full UI platforms, 5 ways to build." width="100%"></a></p>
+<p align="center"><a href="https://justclaw-it.pro"><img src="assets/readme-builder-dark.png" alt="JustClaw-It.pro, the AI app builder. Live December 26, 2026. 12 million+ components graded, 60,000+ repositories ingested, 147 design systems, 16 AI model providers, 35 workspace features, 6 full UI platforms." width="100%"></a></p>
 
 **JustClaw-It.pro is live: December 26, 2026.** It is the AI app builder from the same team, running in your browser with nothing to install. You describe the app in one sentence, and it builds from proven, licence-checked parts before it writes anything new. Open it at **https://justclaw-it.pro**.
 
@@ -287,6 +287,7 @@ The builder in numbers (from the JustClaw-It.pro site, December 2026):
 
 | | |
 | --- | --- |
+| **12 million+** | components graded in total. The live index counted at the top of this page is the part served today; the rest is kept in storage so the index stays lean |
 | **60,000+** | repositories ingested, picked from targeted lists across every major git host |
 | **147** | design systems to pick from: 13 of its own and 134 brand-inspired |
 | **6** | full UI platforms built in: shadcn/ui, Radix Themes, MUI, Mantine, Chakra UI and daisyUI |
