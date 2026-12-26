@@ -1,11 +1,28 @@
+<p align="center"><a href="https://justclaw.it.com/signup"><img src="assets/readme-hero-dark.png" alt="JustClaw-It MCP. Stop searching. Start shipping. Real, licence-checked open-source components for your coding agent." width="100%"></a></p>
+
 # JustClaw-It MCP: real components for your coding agent
 
 [![JustClaw-It MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it/badges/score.svg)](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it)
 [![Listed on clauderules.net](https://clauderules.net/api/badge/com-it-justclaw-justclaw-it)](https://clauderules.net/mcp/com-it-justclaw-justclaw-it)
 
+<p align="center"><b><a href="https://justclaw.it.com/signup">Start free, no card</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/pricing">Pricing</a> &nbsp;·&nbsp; <a href="https://justclaw.it.com/docs">Docs</a> &nbsp;·&nbsp; <a href="https://justclaw-it.pro">Try the builder</a></p>
+
+> [!IMPORTANT]
+> **The JustClaw-It.pro builder is live: December 26, 2026.** One sentence in, a real app out, built from the same library this MCP serves. [See what it does](#the-builder-justclaw-itpro) or open **https://justclaw-it.pro**.
+
 JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.2 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
+
+## Why developers use it
+
+- **Real code, not guesses.** Every result comes with its GitHub permalink, licence and copyright holder, so you can check where it came from.
+- **Scored before you see it.** Each component carries five sub-scores and a 0–10 composite, and low scorers are hidden by default.
+- **Free to try in a minute.** Search works with no key. A free account needs no card.
+- **No surprise bill.** Every plan has a hard cap: when credits run out, pulls pause. You are never billed extra.
+- **Works where you already code.** Claude Code, Cursor, VS Code, Codex, Windsurf, Claude Desktop, OpenClaw, Hermes, Claude.ai and ChatGPT.
+
+<p align="center"><img src="assets/readme-how-it-works-dark.png" alt="How it works: 1. Search, free and with no key. 2. Pull, one credit for full source with licence and GitHub permalink. 3. Ship, with the attribution header kept." width="100%"></p>
 
 ## One-line install
 
@@ -247,7 +264,50 @@ Usage runs on credits: search is free, one credit is one component pull. Every p
 | Team | $49/month | 6,000 pulls a month |
 <!-- /facts:plans -->
 
+**Upgrade when it earns it** (as listed on the pricing page, December 2026):
+
+- **Credits roll over.** Paid plans refill every month, and unused credits carry over up to a cap.
+- **More room to search.** Free search covers 50 searches a day; Solo 1,000, Pro 5,000 and Team 15,000.
+- **Pro and Team add bundles and starters**: a component with the files it imports, or a small runnable starter project, each with licences and install commands. Pro has 3 API keys and Team has 10.
+- **24-Hour Builder Bonus.** Upgrade within 24 hours of your first pull for +100 rollover credits on Solo or +250 on Pro.
+- **Top up any time on Pro and Team**: +200 credits for $9.
+
+<p align="center"><b><a href="https://justclaw.it.com/signup">Start free, no card</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/pricing">Compare plans</a></p>
+
 Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
+
+## The builder: JustClaw-It.pro
+
+<p align="center"><a href="https://justclaw-it.pro"><img src="assets/readme-builder-dark.png" alt="JustClaw-It.pro, the AI app builder. Live December 26, 2026. 60,000+ repositories ingested, 147 design systems, 16 AI model providers, 35 workspace features, 6 full UI platforms, 5 ways to build." width="100%"></a></p>
+
+**JustClaw-It.pro is live: December 26, 2026.** It is the AI app builder from the same team, running in your browser with nothing to install. You describe the app in one sentence, and it builds from proven, licence-checked parts before it writes anything new. Open it at **https://justclaw-it.pro**.
+
+The builder in numbers (from the JustClaw-It.pro site, December 2026):
+
+| | |
+| --- | --- |
+| **60,000+** | repositories ingested, picked from targeted lists across every major git host |
+| **147** | design systems to pick from: 13 of its own and 134 brand-inspired |
+| **6** | full UI platforms built in: shadcn/ui, Radix Themes, MUI, Mantine, Chakra UI and daisyUI |
+| **16,000** | Chrome extension components, the newest part of the library |
+| **16** | AI model providers, with your own key: Anthropic, OpenAI, Google Gemini, xAI, Mistral, DeepSeek, Groq, Cerebras, Together AI, Fireworks AI, NVIDIA NIM, SiliconFlow, OpenRouter, Perplexity, Moonshot and Z.AI |
+| **35** | workspace features across code, agent, ship, data and connect |
+| **5** | ways to build: one-prompt Build it now, hands-on Vibe session, the Composer, a gated Pipeline, and import from GitHub, a ZIP or a template |
+| **5** | automatic fix attempts when a build fails, before it asks you |
+| **2** | approvals in the Pipeline: one before the build, one before the deploy |
+| **16** | changes shipped in December 2026, across 9 separate days |
+
+What you get:
+
+- **Proven parts first.** A part goes in only when it passes licence, quality and security checks. Anything unknown or unscored stays out.
+- **Attribution written for you.** Every project gets `ATTRIBUTION.md` and `COMPONENTS.json`.
+- **Every turn is a version.** Read the diff, revert a file or restore any earlier version.
+- **A full workspace around the agent.** Code editor, live preview, terminal, git, database and deploy in one project view.
+- **One sentence to a live URL.** The Pipeline plans, builds, creates a private GitHub repository and a Neon database, and deploys to Vercel, with your approval at both key steps.
+- **Your keys stay sealed.** Provider keys are encrypted with AES-256-GCM on the server and never sent back to the browser. You pay the provider directly.
+- **The code is yours.** Download a ZIP, push to your own GitHub repository or deploy to your own Vercel account.
+
+<p align="center"><b><a href="https://justclaw-it.pro">Open the builder</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/signup">Get a free JustClaw-It account</a></p>
 
 ## Security
 
