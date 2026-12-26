@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0}
+body{width:1280px;background:#0e0c0b;color:#f1eee8;font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+.frame{position:relative;overflow:hidden;background:#0e0c0b;border:1px solid #2b2724}
+.grid{position:absolute;inset:0;background-image:linear-gradient(to right,#1f1c1a 1px,transparent 1px),linear-gradient(to bottom,#1f1c1a 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(90% 80% at 40% 0,#000 20%,transparent 85%)}
+.glow{position:absolute;width:640px;height:520px;border-radius:50%;background:#f83025;opacity:.13;filter:blur(140px)}
+.mono{font-family:"JetBrains Mono",monospace}
+.chip{display:inline-block;border:1px solid #fd4444;color:#ff5a58;font:600 14px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:8px 12px}
+.chip.q{border-color:#3a3531;color:#d6d1c8}
+.red{color:#ff4b47}
+.mut{color:#c2bcb1}
+.card{background:#151210;border:1px solid #2b2724}
+.rel{position:relative}

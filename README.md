@@ -1,11 +1,28 @@
+<p align="center"><a href="https://justclaw.it.com/signup"><img src="assets/readme-hero-dark.png" alt="JustClaw-It MCP. Stop searching. Start shipping. Real, licence-checked open-source components for your coding agent." width="100%"></a></p>
+
 # JustClaw-It MCP: real components for your coding agent
 
 [![JustClaw-It MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it/badges/score.svg)](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it)
 [![Listed on clauderules.net](https://clauderules.net/api/badge/com-it-justclaw-justclaw-it)](https://clauderules.net/mcp/com-it-justclaw-justclaw-it)
 
+<p align="center"><b><a href="https://justclaw.it.com/signup">Start free, no card</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/pricing">Pricing</a> &nbsp;·&nbsp; <a href="https://justclaw.it.com/docs">Docs</a> &nbsp;·&nbsp; <a href="https://justclaw-it.pro">Try the builder</a></p>
+
+> [!IMPORTANT]
+> **The JustClaw-It.pro builder is live: December 26, 2026.** One sentence in, a real app out, built from the same library this MCP serves. [See what it does](#the-builder-justclaw-itpro) or open **https://justclaw-it.pro**.
+
 JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.2 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
+
+## Why developers use it
+
+- **Real code, not guesses.** Every result comes with its GitHub permalink, licence and copyright holder, so you can check where it came from.
+- **Scored before you see it.** Each component carries five sub-scores and a 0–10 composite, and low scorers are hidden by default.
+- **Free to try in a minute.** Search works with no key. A free account needs no card.
+- **No surprise bill.** Every plan has a hard cap: when credits run out, pulls pause. You are never billed extra.
+- **Works where you already code.** Claude Code, Cursor, VS Code, Codex, Windsurf, Claude Desktop, OpenClaw, Hermes, Claude.ai and ChatGPT.
+
+<p align="center"><img src="assets/readme-how-it-works-dark.png" alt="How it works: 1. Search, free and with no key. 2. Pull, one credit for full source with licence and GitHub permalink. 3. Ship, with the attribution header kept." width="100%"></p>
 
 ## One-line install
 
@@ -78,20 +95,21 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 ## What the tools do
 
 <!-- facts:tools -->
-10 tools. Read live from the server.
+11 tools. Read live from the server.
 
 | Tool | What it does | Who can call it | Credits |
 | --- | --- | --- | --- |
-| `search_components` | Search the JustClaw-It library of open-source code components (functions, classes, handlers, modules from public GitHub repositories) by describing a job in plain words. | Free, no key needed | 0 |
-| `find_similar` | Find other library components that do the same job as one component you already have an id for, to compare scores, licences and stacks. | Free key | 0 |
-| `list_categories` | List the function tags (categories) in the library, most-used first, with how many components each has. | Free key | 0 |
-| `get_component` | Pull one component's full source code to reuse, with its licence, copyright holder, GitHub permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
-| `check_component_security` | Look up known security advisories for library components, GitHub repositories or exact package versions: severity, CVSS, summary and the versions that fix each one. | Free key | 0 |
-| `library_stats` | Live size and make-up of the library: components served and how many carry full source, source repositories, repositories by licence class, by SPDX licence (top 15) and by primary language (top 20), and the `language` values ... | Free key | 0 |
-| `list_licenses` | Look up the licence (SPDX id and licence class) and copyright holder of ONE source repository in the library: the NOTICE data behind the attribution on its components. | Free key | 0 |
-| `get_component_bundle` | Pull one component together with the files it imports from its own repository: each file with source and a licence/attribution header, plus a manifest of files, npm/pip packages, install commands and the imports that could not be resolved. | Pro and Team | 3 |
-| `compose_starter` | Generate a small runnable starter project from a description of what you are building: an entry point (health check, example routes, and auth and rate limiting when asked), a README with run steps, a NOTICE with each source's licence and ... | Pro and Team | 10 |
-| `get_license_report` | Licence report for YOUR project's dependencies, read from the lockfiles you pass: each public package's declared licence (deps.dev; PyPI's own metadata where deps.dev says "non-standard"), its class (permissive, weak-copyleft, copyleft ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
+| `search_components` | Search open-source code components (functions, classes, handlers from public GitHub repositories) by describing a job in plain words. | Free, no key needed | 0 |
+| `find_similar` | Find other library components that do the same job as one component id, to compare scores, licences and stacks. | Free key | 0 |
+| `list_categories` | List the library's categories (function tags), most-used first, with component counts: the values search_components accepts as `category`. | Free key | 0 |
+| `get_component` | Pull one component's full source code with its licence, copyright holder, permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
+| `check_component_security` | Look up known security advisories (severity, CVSS, fixed versions) for library components, GitHub repositories or exact package versions. | Free key | 0 |
+| `library_stats` | Live size and make-up of the library: components, source repositories, counts by licence class, SPDX licence and language, the `language` values search_components accepts, the server version and deprecated names. | Free key | 0 |
+| `list_licenses` | Look up the licence (SPDX id and class) and copyright holder of ONE library repository, given as its exact owner/name or GitHub URL, or count repositories by licence (summary=true). | Free key | 0 |
+| `get_component_bundle` | Pull one component together with the files it imports from its own repository, with licence headers, a manifest of packages and the imports that could not be resolved. | Pro and Team | 3 |
+| `compose_starter` | Generate a small runnable starter project with a NOTICE from a description. | Pro and Team | 10 |
+| `get_license_report` | Licence report for YOUR project's dependencies, read from the lockfiles you pass: each package's licence, its class and whether it can ship in closed-source software; also CycloneDX/SPDX SBOMs, a NOTICE, or a compliance bundle for library ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
+| `whoami` | Where your account stands: email, plan, credits left, searches left today, full-code pulls left this period, the free re-pull window and when the period resets. | Free key | 0 |
 
 `search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
 <!-- /facts:tools -->
@@ -247,7 +265,51 @@ Usage runs on credits: search is free, one credit is one component pull. Every p
 | Team | $49/month | 6,000 pulls a month |
 <!-- /facts:plans -->
 
+**Upgrade when it earns it** (as listed on the pricing page, December 2026):
+
+- **Credits roll over.** Paid plans refill every month, and unused credits carry over up to a cap.
+- **More room to search.** Free search covers 50 searches a day; Solo 1,000, Pro 5,000 and Team 15,000.
+- **Pro and Team add bundles and starters**: a component with the files it imports, or a small runnable starter project, each with licences and install commands. Pro has 3 API keys and Team has 10.
+- **24-Hour Builder Bonus.** Upgrade within 24 hours of your first pull for +100 rollover credits on Solo or +250 on Pro.
+- **Top up any time on Pro and Team**: +200 credits for $9.
+
+<p align="center"><b><a href="https://justclaw.it.com/signup">Start free, no card</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/pricing">Compare plans</a></p>
+
 Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
+
+## The builder: JustClaw-It.pro
+
+<p align="center"><a href="https://justclaw-it.pro"><img src="assets/readme-builder-dark.png" alt="JustClaw-It.pro, the AI app builder. Live December 26, 2026. 12 million+ components graded, 60,000+ repositories ingested, 147 design systems, 16 AI model providers, 35 workspace features, 6 full UI platforms." width="100%"></a></p>
+
+**JustClaw-It.pro is live: December 26, 2026.** It is the AI app builder from the same team, running in your browser with nothing to install. You describe the app in one sentence, and it builds from proven, licence-checked parts before it writes anything new. Open it at **https://justclaw-it.pro**.
+
+The builder in numbers (from the JustClaw-It.pro site, December 2026):
+
+| Figure | What it is |
+| --- | --- |
+| **12 million+** | components graded in total. The live index counted at the top of this page is the part served today; the rest is kept in storage so the index stays lean |
+| **60,000+** | repositories ingested, picked from targeted lists across every major git host |
+| **147** | design systems to pick from: 13 of its own and 134 brand-inspired |
+| **6** | full UI platforms built in: shadcn/ui, Radix Themes, MUI, Mantine, Chakra UI and daisyUI |
+| **16,000** | Chrome extension components, the newest part of the library |
+| **16** | AI model providers, with your own key: Anthropic, OpenAI, Google Gemini, xAI, Mistral, DeepSeek, Groq, Cerebras, Together AI, Fireworks AI, NVIDIA NIM, SiliconFlow, OpenRouter, Perplexity, Moonshot and Z.AI |
+| **35** | workspace features across code, agent, ship, data and connect |
+| **5** | ways to build: one-prompt Build it now, hands-on Vibe session, the Composer, a gated Pipeline, and import from GitHub, a ZIP or a template |
+| **5** | automatic fix attempts when a build fails, before it asks you |
+| **2** | approvals in the Pipeline: one before the build, one before the deploy |
+| **16** | changes shipped in December 2026, across 9 separate days |
+
+What you get:
+
+- **Proven parts first.** A part goes in only when it passes licence, quality and security checks. Anything unknown or unscored stays out.
+- **Attribution written for you.** Every project gets `ATTRIBUTION.md` and `COMPONENTS.json`.
+- **Every turn is a version.** Read the diff, revert a file or restore any earlier version.
+- **A full workspace around the agent.** Code editor, live preview, terminal, git, database and deploy in one project view.
+- **One sentence to a live URL.** The Pipeline plans, builds, creates a private GitHub repository and a Neon database, and deploys to Vercel, with your approval at both key steps.
+- **Your keys stay sealed.** Provider keys are encrypted with AES-256-GCM on the server and never sent back to the browser. You pay the provider directly.
+- **The code is yours.** Download a ZIP, push to your own GitHub repository or deploy to your own Vercel account.
+
+<p align="center"><b><a href="https://justclaw-it.pro">Open the builder</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/signup">Get a free JustClaw-It account</a></p>
 
 ## Security
 
