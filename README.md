@@ -10,7 +10,7 @@
 > [!IMPORTANT]
 > **The JustClaw-It.pro builder is live: December 26, 2026.** One sentence in, a real app out, built from the same library this MCP serves. [See what it does](#the-builder-justclaw-itpro) or open **https://justclaw-it.pro**.
 
-JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**10 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.2 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
+JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**11 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.8 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
 
@@ -102,7 +102,7 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 | `search_components` | Search open-source code components (functions, classes, handlers from public GitHub repositories) by describing a job in plain words. | Free, no key needed | 0 |
 | `find_similar` | Find other library components that do the same job as one component id, to compare scores, licences and stacks. | Free key | 0 |
 | `list_categories` | List the library's categories (function tags), most-used first, with component counts: the values search_components accepts as `category`. | Free key | 0 |
-| `get_component` | Pull one component's full source code with its licence, copyright holder, permalink and an attribution header to keep with the copied code. | Free key | 1 per pull |
+| `get_component` | Pull one component's full source code with its licence, copyright holder, `source_url` (GitHub link) and an attribution header to keep with the copied code. | Free key | 1 per pull |
 | `check_component_security` | Look up known security advisories (severity, CVSS, fixed versions) for library components, GitHub repositories or exact package versions. | Free key | 0 |
 | `library_stats` | Live size and make-up of the library: components, source repositories, counts by licence class, SPDX licence and language, the `language` values search_components accepts, the server version and deprecated names. | Free key | 0 |
 | `list_licenses` | Look up the licence (SPDX id and class) and copyright holder of ONE library repository, given as its exact owner/name or GitHub URL, or count repositories by licence (summary=true). | Free key | 0 |
