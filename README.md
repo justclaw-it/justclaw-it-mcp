@@ -1,4 +1,4 @@
-<p align="center"><a href="https://justclaw.it.com/signup"><img src="assets/readme-hero-dark.png" alt="JustClaw-It MCP. Stop searching. Start shipping. Real, licence-checked open-source components for your coding agent." width="100%"></a></p>
+<p align="center"><a href="https://justclaw.it.com/signup"><img src="https://raw.githubusercontent.com/justclaw-it/justclaw-it-mcp/main/assets/readme-hero-dark.png" alt="JustClaw-It MCP. Stop searching. Start shipping. Real, licence-checked open-source components for your coding agent." width="100%"></a></p>
 
 # JustClaw-It MCP: real components for your coding agent
 
@@ -22,7 +22,7 @@ This repo is the **connector**: a one-command installer, agent skills, and manua
 - **No surprise bill.** Every plan has a hard cap: when credits run out, pulls pause. You are never billed extra.
 - **Works where you already code.** Claude Code, Cursor, VS Code, Codex, Windsurf, Claude Desktop, OpenClaw, Hermes, Claude.ai and ChatGPT.
 
-<p align="center"><img src="assets/readme-how-it-works-dark.png" alt="How it works: 1. Search, free and with no key. 2. Pull, one credit for full source with licence and GitHub permalink. 3. Ship, with the attribution header kept." width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/justclaw-it/justclaw-it-mcp/main/assets/readme-how-it-works-dark.png" alt="How it works: 1. Search, free and with no key. 2. Pull, one credit for full source with licence and GitHub permalink. 3. Ship, with the attribution header kept." width="100%"></p>
 
 ## One-line install
 
@@ -279,7 +279,7 @@ Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
 
 ## The builder: JustClaw-It.pro
 
-<p align="center"><a href="https://justclaw-it.pro"><img src="assets/readme-builder-dark.png" alt="JustClaw-It.pro, the AI app builder. Live December 26, 2026. 12 million+ components graded, 60,000+ repositories ingested, 147 design systems, 16 AI model providers, 35 workspace features, 6 full UI platforms." width="100%"></a></p>
+<p align="center"><a href="https://justclaw-it.pro"><img src="https://raw.githubusercontent.com/justclaw-it/justclaw-it-mcp/main/assets/readme-builder-dark.png" alt="JustClaw-It.pro, the AI app builder. Live December 26, 2026. 12 million+ components graded, 60,000+ repositories ingested, 147 design systems, 16 AI model providers, 35 workspace features, 6 full UI platforms." width="100%"></a></p>
 
 **JustClaw-It.pro is live: December 26, 2026.** It is the AI app builder from the same team, running in your browser with nothing to install. You describe the app in one sentence, and it builds from proven, licence-checked parts before it writes anything new. Open it at **https://justclaw-it.pro**.
 
