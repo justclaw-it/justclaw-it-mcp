@@ -92,7 +92,7 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 ## What the tools do
 
 <!-- facts:tools -->
-11 tools. Read live from the server.
+13 tools. Read live from the server.
 
 | Tool | What it does | Who can call it | Credits |
 | --- | --- | --- | --- |
@@ -107,6 +107,8 @@ Requires Node.js 18.17+. Zero runtime dependencies.
 | `compose_starter` | Generate a small runnable starter project with a NOTICE from a description. | Pro and Team | 10 |
 | `get_license_report` | Licence report for YOUR project's dependencies, read from the lockfiles you pass: each package's licence, its class and whether it can ship in closed-source software; also CycloneDX/SPDX SBOMs, a NOTICE, or a compliance bundle for library ... | Free key | summary free on paid plans, 5 credits on Free; CycloneDX/SPDX documents 5 credits each; the compliance bundle (format=compliance) costs the same as the summary |
 | `whoami` | Where your account stands: email, plan, credits left, searches left today, full-code pulls left this period, the free re-pull window and when the period resets. | Free key | 0 |
+| `find_template` | Find a template to start from: public GitHub starter repositories with a permissive licence (MIT, Apache-2.0, BSD, ISC), ranked for what you are building. | Free key | 0 |
+| `suggest_next` | Get the building blocks a project of this kind usually has and this one lacks (sign-in, database, payments, email, validation, tests, CI, deployment ...), in the order most projects need them, each with permissively licensed components to ... | Free key | 0 |
 
 `search_components` hides results whose 0-10 quality score is below 6 by default (unscored results are kept). Pass a lower `quality_floor` (2, or 0 for everything) when a niche query needs more results.
 <!-- /facts:tools -->
