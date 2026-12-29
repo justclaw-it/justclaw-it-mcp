@@ -5,10 +5,7 @@
 [![JustClaw-It MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it/badges/score.svg)](https://glama.ai/mcp/connectors/com.it.justclaw/justclaw-it)
 [![Listed on clauderules.net](https://clauderules.net/api/badge/com-it-justclaw-justclaw-it)](https://clauderules.net/mcp/com-it-justclaw-justclaw-it)
 
-<p align="center"><b><a href="https://justclaw.it.com/signup">Start free, no card</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/pricing">Pricing</a> &nbsp;·&nbsp; <a href="https://justclaw.it.com/docs">Docs</a> &nbsp;·&nbsp; <a href="https://justclaw-it.pro">Try the builder</a></p>
-
-> [!IMPORTANT]
-> **The JustClaw-It.pro builder is live: December 26, 2026.** One sentence in, a real app out, built from the same library this MCP serves. [See what it does](#the-builder-justclaw-itpro) or open **https://justclaw-it.pro**.
+<p align="center"><b><a href="https://justclaw.it.com/signup">Start free, no card</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/pricing">Pricing</a> &nbsp;·&nbsp; <a href="https://justclaw.it.com/docs">Docs</a></p>
 
 JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**11 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 8.8 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
 
@@ -279,11 +276,9 @@ Details (rollover, top-ups, limits): https://justclaw.it.com/pricing
 
 ## The builder: JustClaw-It.pro
 
-<p align="center"><a href="https://justclaw-it.pro"><img src="https://raw.githubusercontent.com/justclaw-it/justclaw-it-mcp/main/assets/readme-builder-dark.png" alt="JustClaw-It.pro, the AI app builder. Live December 26, 2026. 12 million+ components graded, 60,000+ repositories ingested, 147 design systems, 16 AI model providers, 35 workspace features, 6 full UI platforms." width="100%"></a></p>
+**JustClaw-It.pro is not open to the public yet.** It is the AI app builder from the same team, running in your browser with nothing to install. You describe the app in one sentence, and it builds from proven, licence-checked parts before it writes anything new.
 
-**JustClaw-It.pro is live: December 26, 2026.** It is the AI app builder from the same team, running in your browser with nothing to install. You describe the app in one sentence, and it builds from proven, licence-checked parts before it writes anything new. Open it at **https://justclaw-it.pro**.
-
-The builder in numbers (from the JustClaw-It.pro site, December 2026):
+The builder in numbers (December 2026):
 
 | Figure | What it is |
 | --- | --- |
@@ -309,7 +304,7 @@ What you get:
 - **Your keys stay sealed.** Provider keys are encrypted with AES-256-GCM on the server and never sent back to the browser. You pay the provider directly.
 - **The code is yours.** Download a ZIP, push to your own GitHub repository or deploy to your own Vercel account.
 
-<p align="center"><b><a href="https://justclaw-it.pro">Open the builder</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/signup">Get a free JustClaw-It account</a></p>
+<p align="center"><b><a href="https://justclaw.it.com/signup">Get a free JustClaw-It account</a></b></p>
 
 ## Security
 
