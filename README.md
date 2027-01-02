@@ -7,7 +7,7 @@
 
 <p align="center"><b><a href="https://justclaw.it.com/signup">Start free, no card</a></b> &nbsp;·&nbsp; <a href="https://justclaw.it.com/pricing">Pricing</a> &nbsp;·&nbsp; <a href="https://justclaw.it.com/docs">Docs</a></p>
 
-JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**13 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 10.2 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
+JustClaw-It MCP is a remote MCP server over <!-- facts:count -->**13 million+ components indexed**<!-- /facts:count --> from public open-source repositories, each quality-scored. It lets Claude Code, Cursor, Codex, Windsurf, Claude Desktop, OpenClaw and Hermes search the permissive and weak-copyleft part of that index, <!-- facts:pullable -->**over 10.3 million**<!-- /facts:pullable --> components under those licences, instead of hallucinating code. Every result comes with a GitHub permalink and its licence (read live from the server). Search works with no key (small daily limit per network). Free account, no card: 50 searches a day and 15 full-code pulls a week.
 
 This repo is the **connector**: a one-command installer, agent skills, and manual config snippets. The server itself is a hosted service at `https://justclaw.it.com/mcp`.
 
